@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#5B0E1E">
 <title>Dictar · Finanzas JVS</title>
@@ -10,120 +10,196 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--fondo:#F6F2F2;--txt:#1C1C1C;--sec:#5A5052;--borde:rgba(91,14,30,.14);--tarjeta:rgba(255,255,255,.82);--caja:#fff}
-  @media (prefers-color-scheme: dark){:root{--fondo:#161112;--txt:#F1E9E4;--sec:#BDB1AC;--borde:rgba(255,255,255,.12);--tarjeta:rgba(36,28,30,.82);--caja:#211a1c}}
-  html,body{margin:0;min-height:100%;background:var(--fondo);color:var(--txt);font-family:Inter,Arial,Helvetica,sans-serif}
-  body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;box-sizing:border-box;
-    background:radial-gradient(60% 45% at 20% 10%,rgba(91,14,30,.16),transparent 70%),radial-gradient(50% 40% at 85% 95%,rgba(217,169,63,.14),transparent 70%),var(--fondo)}
-  .t{width:100%;max-width:440px;text-align:center;padding:24px 20px 20px;border-radius:24px;background:var(--tarjeta);border:1px solid var(--borde);
-    backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 50px rgba(58,8,18,.14)}
-  .cab{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:14px}
-  .cab img{width:40px;height:40px;border-radius:10px}
-  .cab b{font-size:17px}
-  .mic{width:118px;height:118px;border-radius:50%;border:0;margin:6px auto 12px;display:flex;align-items:center;justify-content:center;cursor:pointer;
-    background:radial-gradient(circle at 35% 30%,#8A2238,#5B0E1E 60%,#3A0812);color:#fff;box-shadow:0 10px 28px rgba(58,8,18,.35);position:relative;-webkit-tap-highlight-color:transparent}
-  .mic svg{width:46px;height:46px}
-  .mic.oye::before,.mic.oye::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(217,169,63,.7);animation:onda 1.6s ease-out infinite}
+  :root{--fondo:#F6F2F2;--txt:#1C1C1C;--sec:#5A5052;--borde:rgba(91,14,30,.14);--tarjeta:rgba(255,255,255,.86);--caja:#fff;
+    --yo:#5B0E1E;--yo-txt:#fff;--ia:#F1E7E9;--ia-txt:#1C1C1C;--ok:#1E6B3A;--ok-fondo:#E3F2E8;--mal:#9B1C1C}
+  @media (prefers-color-scheme: dark){:root{--fondo:#161112;--txt:#F1E9E4;--sec:#BDB1AC;--borde:rgba(255,255,255,.12);--tarjeta:rgba(33,26,28,.9);
+    --caja:#211a1c;--yo:#7A1A2E;--ia:#2C2326;--ia-txt:#F1E9E4;--ok:#8FD3A6;--ok-fondo:rgba(46,125,74,.22);--mal:#F2A1A1}}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--fondo);color:var(--txt);font-family:Inter,Arial,Helvetica,sans-serif}
+  body{background:radial-gradient(60% 40% at 15% 0%,rgba(91,14,30,.16),transparent 70%),radial-gradient(50% 35% at 90% 100%,rgba(217,169,63,.14),transparent 70%),var(--fondo)}
+  .app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}
+  .cab{display:flex;align-items:center;gap:10px;padding:4px 2px 10px}
+  .cab img{width:36px;height:36px;border-radius:9px}
+  .cab b{font-size:16px;flex:1}
+  .cab button{border:0;background:transparent;color:var(--sec);font:600 14px Inter,Arial,sans-serif;padding:8px;cursor:pointer}
+  .chat{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px 10px;-webkit-overflow-scrolling:touch}
+  .bur{max-width:86%;padding:10px 13px;border-radius:18px;font-size:15px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word}
+  .bur.yo{align-self:flex-end;background:var(--yo);color:var(--yo-txt);border-bottom-right-radius:6px}
+  .bur.yo.vivo{opacity:.85}
+  .bur.ia{align-self:flex-start;background:var(--ia);color:var(--ia-txt);border-bottom-left-radius:6px;border:1px solid var(--borde)}
+  .bur.ia b{font-weight:650}
+  .bur.ok{align-self:stretch;max-width:none;background:var(--ok-fondo);color:var(--txt);border:1px solid var(--borde)}
+  .bur.ok .tit{color:var(--ok);font-weight:700;margin-bottom:4px}
+  .bur.mal{align-self:flex-start;background:transparent;color:var(--mal);border:1px solid var(--borde)}
+  .mini{font-size:12.5px;color:var(--sec)}
+  .puntos span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--sec);animation:pt 1s infinite ease-in-out}
+  .puntos span:nth-child(2){animation-delay:.15s}.puntos span:nth-child(3){animation-delay:.3s}
+  @keyframes pt{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+  .pie{padding-top:8px;text-align:center}
+  .estado{font-size:14px;font-weight:600;min-height:20px;margin:4px 0 10px}
+  .mic{width:92px;height:92px;border-radius:50%;border:0;margin:0 auto;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    background:radial-gradient(circle at 35% 30%,#8A2238,#5B0E1E 60%,#3A0812);color:#fff;box-shadow:0 10px 26px rgba(58,8,18,.35);position:relative;-webkit-tap-highlight-color:transparent}
+  .mic svg{width:38px;height:38px}
+  .mic.oye{background:radial-gradient(circle at 35% 30%,#F6DC8C,#D9A93F 55%,#8A5E12);color:#3A0812}
+  .mic.oye::before,.mic.oye::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(217,169,63,.75);animation:onda 1.6s ease-out infinite}
   .mic.oye::after{animation-delay:.8s}
+  .mic:disabled{opacity:.45}
   @keyframes onda{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.35);opacity:0}}
-  .estado{font-size:15px;font-weight:600;margin:0 0 4px;min-height:20px}
-  .pista{font-size:12.5px;color:var(--sec);margin:0 0 12px;line-height:1.5}
-  textarea{width:100%;box-sizing:border-box;min-height:92px;border-radius:14px;border:1px solid var(--borde);background:var(--caja);color:var(--txt);
-    font:15px/1.5 Inter,Arial,sans-serif;padding:10px 12px;resize:vertical}
-  textarea:focus{outline:2px solid rgba(91,14,30,.35);outline-offset:1px}
-  .acc{display:flex;gap:8px;margin-top:12px}
-  .acc button{flex:1;padding:12px 10px;border-radius:22px;font:600 14.5px Inter,Arial,sans-serif;cursor:pointer;border:1px solid var(--borde);background:transparent;color:var(--txt)}
-  .acc .pri{background:#5B0E1E;border-color:#5B0E1E;color:#fff}
-  .acc .pri:disabled{opacity:.45}
-  .aviso{font-size:12.5px;color:var(--sec);margin:12px 0 0;line-height:1.5}
+  .escribir{display:flex;gap:8px;margin-top:12px}
+  .escribir input{flex:1;min-width:0;border-radius:20px;border:1px solid var(--borde);background:var(--caja);color:var(--txt);font:15px Inter,Arial,sans-serif;padding:10px 14px}
+  .escribir button{border-radius:20px;border:1px solid var(--borde);background:transparent;color:var(--txt);font:600 14px Inter,Arial,sans-serif;padding:0 14px;cursor:pointer}
   [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="t">
-  <div class="cab"><img src="icono-192.png" alt=""><b>Dictar movimiento</b></div>
-  <button class="mic" id="mic" aria-label="Hablar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
-  </button>
-  <p class="estado" id="estado">Preparando el micrófono…</p>
-  <p class="pista">Por ejemplo: «ayer pagué 50 mil de internet desde el banco».</p>
-  <textarea id="texto" placeholder="Aquí aparece lo que dices. Puedes corregirlo."></textarea>
-  <div class="acc">
-    <button id="cancelar">Cancelar</button>
-    <button class="pri" id="usar" disabled>Usar este texto</button>
+<div class="app">
+  <div class="cab"><img src="icono-192.png" alt=""><b>Dictar movimiento</b><button id="cerrar">Cerrar</button></div>
+  <div class="chat" id="chat" aria-live="polite">
+    <div class="bur ia">Hola. Toca el micrófono y cuéntame el movimiento; habla con calma, te escucho hasta que lo vuelvas a tocar.
+<span class="mini">Ej.: «ayer pagué 50 mil de internet desde el banco».</span></div>
   </div>
-  <p class="aviso" id="aviso" hidden></p>
+  <div class="pie">
+    <p class="estado" id="estado">Preparando el micrófono…</p>
+    <button class="mic" id="mic" aria-label="Hablar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
+    </button>
+    <form class="escribir" id="form"><input id="entrada" placeholder="o escribe aquí…" autocomplete="off"><button>Enviar</button></form>
+  </div>
 </div>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var par = new URLSearchParams(location.hash.slice(1));
   var n = par.get('n') || '', origen = par.get('o') || '';
-  // Solo se devuelve el texto a la app de Google Apps Script que abrió esta página
+  // Solo se habla con la app de Google Apps Script que abrió esta página (origen exacto y código de un solo uso)
   var origenOk = /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(origen);
+  var app = window.opener;
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var rec = null, oyendo = false, base = '', enviado = false;
-  var ta = $('texto'), mic = $('mic'), est = $('estado'), usar = $('usar');
+  var chat = $('chat'), mic = $('mic'), est = $('estado');
+  var rec = null, oyendo = false, quiereOir = false, acumulado = '', sesion = '', burVivo = null, pensando = false, espera = null, terminado = false;
 
   function estado(t) { est.textContent = t; }
-  function aviso(t) { var a = $('aviso'); a.textContent = t; a.hidden = !t; }
-  function revisar() { usar.disabled = !ta.value.trim(); }
-  ta.addEventListener('input', revisar);
+  function abajo() { chat.scrollTop = chat.scrollHeight; }
+  function burbuja(cls, html) { var d = document.createElement('div'); d.className = 'bur ' + cls; d.innerHTML = html; chat.appendChild(d); abajo(); return d; }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pesos(v) { return '$' + Math.round(v || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function bloquear(b) { pensando = b; mic.disabled = b; $('entrada').disabled = b; }
 
-  function enviar() {
-    var texto = ta.value.trim();
-    if (!texto || enviado) return;
-    if (rec && oyendo) { try { rec.stop(); } catch (e) {} }
-    if (window.opener && origenOk && n) {
-      enviado = true;
-      try { window.opener.postMessage({ jvs: 'dictado', n: n, texto: texto }, origen); } catch (e) { enviado = false; }
-      if (enviado) {
-        estado('Listo, volviendo a Finanzas JVS…');
-        setTimeout(function () { window.close(); }, 250);
-        setTimeout(function () { estado('Listo. Vuelve a la pestaña de Finanzas JVS: el formulario ya se está llenando.'); }, 900);
-        return;
-      }
+  /* ---------- la IA (a través de la app) ---------- */
+  function enviar(texto) {
+    texto = String(texto || '').trim();
+    if (!texto || pensando || terminado) return;
+    burbuja('yo', esc(texto));
+    if (!app || app.closed || !origenOk || !n) {
+      var fin = function () { burbuja('mal', 'No hay conexión con la app. Copié el texto: vuelve a Finanzas JVS y pégalo en el cuadro de la IA.'); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(fin, fin); else fin();
+      estado(''); return;
     }
-    // Sin conexión con la app: se copia para pegarlo
-    var fin = function () { estado('Texto copiado'); aviso('Vuelve a Finanzas JVS, toca el cuadro de la IA y pega el texto.'); };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(fin, fin); else fin();
+    bloquear(true);
+    var p = burbuja('ia', '<span class="puntos"><span></span><span></span><span></span></span>');
+    p.id = 'pensando';
+    estado('Leyendo lo que dijiste…');
+    try { app.postMessage({ jvs: 'dictado', n: n, texto: texto }, origen); } catch (e) { respuesta({ error: 'No se pudo hablar con la app.' }); return; }
+    clearTimeout(espera);
+    espera = setTimeout(function () {
+      if (!pensando) return;
+      quitarPensando(); bloquear(false);
+      burbuja('mal', 'La app no respondió (el iPhone la tiene en pausa). Vuelve a Finanzas JVS: ahí verás la respuesta.');
+      estado('');
+    }, 25000);
+  }
+  function quitarPensando() { var p = $('pensando'); if (p) p.remove(); }
+
+  function respuesta(d) {
+    clearTimeout(espera); quitarPensando(); bloquear(false);
+    if (d.error) { burbuja('mal', esc(d.error)); estado('Toca el micrófono para intentar de nuevo'); return; }
+    var items = d.items || [];
+    if (d.pregunta) {
+      var ya = items.length ? '<div class="mini" style="margin-top:6px">Ya tengo: ' + items.map(function (x) { return pesos(x.valor) + ' · ' + esc(x.rubro); }).join('; ') + '</div>' : '';
+      burbuja('ia', '<b>' + esc(d.pregunta) + '</b>' + ya);
+      estado('Toca el micrófono para responder');
+      return;
+    }
+    if (!items.length) { burbuja('ia', esc(d.resumen || 'No encontré nada para registrar. Cuéntamelo de otra forma.')); estado('Toca el micrófono para intentar de nuevo'); return; }
+    terminado = true;
+    burbuja('ok', '<div class="tit">✓ Listo, el formulario quedó lleno</div>' + items.map(function (x) {
+      return '<div><b>' + pesos(x.valor) + '</b> · ' + esc(x.rubro) + ' <span class="mini">· ' + (x.ent === 'PERSONAL' ? 'Personal' : 'Empresa') + '</span>' +
+        (x.duda ? '<div class="mini">' + esc(x.duda) + '</div>' : '') + '</div>';
+    }).join('') + '<div class="mini" style="margin-top:6px">Revisa en la app y pulsa Guardar.</div>');
+    mic.disabled = true; $('form').hidden = true;
+    estado('Volviendo a Finanzas JVS…');
+    setTimeout(function () { window.close(); }, 1800);
+    setTimeout(function () { estado('Vuelve a la pestaña de Finanzas JVS para guardar.'); }, 2600);
   }
 
-  function escuchar() {
-    if (!SR) {
-      estado('Este navegador no tiene dictado');
-      aviso('Toca el cuadro y usa el micrófono del teclado; luego «Usar este texto».');
-      mic.hidden = true; ta.focus(); return;
-    }
-    if (oyendo) { try { rec.stop(); } catch (e) {} return; }
-    base = ta.value.trim() ? ta.value.trim() + ' ' : '';
+  window.addEventListener('message', function (ev) {
+    var d = ev.data;
+    if (ev.origin !== origen || !origenOk || !d || d.jvs !== 'ia' || d.n !== n) return;
+    respuesta(d);
+  });
+
+  /* ---------- micrófono: escucha hasta que se vuelva a tocar ---------- */
+  function textoActual() { return (acumulado + ' ' + sesion).replace(/\s+/g, ' ').trim(); }
+  function pintarVivo() {
+    var t = textoActual();
+    if (!burVivo) burVivo = burbuja('yo vivo', '');
+    burVivo.textContent = t || '…';
+    abajo();
+  }
+  function arrancar() {
     rec = new SR();
-    rec.lang = 'es-CO'; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-    var oido = '';
-    rec.onstart = function () { oyendo = true; mic.classList.add('oye'); estado('Escuchando… habla ahora'); aviso(''); };
+    rec.lang = 'es-CO'; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+    sesion = '';
+    rec.onstart = function () { oyendo = true; mic.classList.add('oye'); estado('Te escucho… toca otra vez cuando termines'); pintarVivo(); };
     rec.onresult = function (ev) {
-      var t = ''; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript;
-      oido = t; ta.value = base + t; revisar();
+      var t = ''; for (var i = 0; i < ev.results.length; i++) t += ev.results[i][0].transcript + ' ';
+      sesion = t; pintarVivo();
     };
     rec.onerror = function (ev) {
       if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+        quiereOir = false;
         estado('Toca el micrófono para hablar');
-        aviso('Si Safari pregunta, permite el micrófono y el reconocimiento de voz. En el iPhone debe estar activo el Dictado (Ajustes › General › Teclado).');
-      } else if (ev.error === 'no-speech') estado('No te escuché. Toca el micrófono y habla');
-      else if (ev.error !== 'aborted') estado('No se pudo dictar (' + ev.error + '). Toca para intentar de nuevo');
+        if (ev.error === 'service-not-allowed' || acumulado) burbuja('mal', 'Safari no dejó usar el micrófono. Permítelo y activa el Dictado del iPhone (Ajustes › General › Teclado › Dictado).');
+      } else if (ev.error !== 'no-speech' && ev.error !== 'aborted') estado('El micrófono se cortó (' + ev.error + ')');
     };
     rec.onend = function () {
-      oyendo = false; mic.classList.remove('oye');
-      if (oido.trim()) { estado('Enviando a Finanzas JVS…'); setTimeout(enviar, 350); }   // terminó de hablar: se envía solo
-      else if (/Escuchando/.test(est.textContent)) estado('Toca el micrófono para hablar');
+      oyendo = false;
+      acumulado = textoActual(); sesion = '';
+      if (quiereOir) {   // el navegador cortó por un silencio: se sigue escuchando hasta que se toque el botón
+        try { arrancar(); return; } catch (e) {}
+        estado('Toca el micrófono para seguir');
+      }
+      mic.classList.remove('oye');
+      terminarTurno();
     };
-    try { rec.start(); } catch (e) { estado('Toca el micrófono para hablar'); }
+    rec.start();
+  }
+  function terminarTurno() {
+    if (quiereOir) return;
+    var t = acumulado.trim();
+    if (burVivo) { burVivo.remove(); burVivo = null; }
+    acumulado = ''; sesion = '';
+    if (t) enviar(t);
+    else if (!pensando && !terminado) estado('Toca el micrófono para hablar');
+  }
+  function tocar() {
+    if (pensando || terminado) return;
+    if (!SR) { estado('Este navegador no tiene dictado: escribe abajo'); $('entrada').focus(); return; }
+    if (quiereOir) {   // segundo toque: termina y se envía
+      quiereOir = false;
+      if (rec && oyendo) { try { rec.stop(); } catch (e) { terminarTurno(); } }
+      else terminarTurno();
+      return;
+    }
+    quiereOir = true; acumulado = ''; sesion = '';
+    try { arrancar(); } catch (e) { quiereOir = false; estado('Toca el micrófono para hablar'); }
   }
 
-  mic.addEventListener('click', escuchar);
-  usar.addEventListener('click', enviar);
-  $('cancelar').addEventListener('click', function () { if (rec && oyendo) try { rec.abort(); } catch (e) {} window.close(); setTimeout(function () { estado('Puedes cerrar esta pestaña'); }, 300); });
-  escuchar();   // arranca sola; si el navegador pide un toque, queda el botón
+  mic.addEventListener('click', tocar);
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); var i = $('entrada'); var t = i.value; i.value = ''; enviar(t); });
+  $('cerrar').addEventListener('click', function () { quiereOir = false; if (rec) try { rec.abort(); } catch (e) {} window.close(); setTimeout(function () { estado('Puedes cerrar esta pestaña'); }, 300); });
+  if (!SR) { mic.hidden = true; estado('Este navegador no tiene dictado: escribe abajo'); }
+  else tocar();   // arranca sola la primera vez; si el navegador pide un toque, queda el botón
 })();
 </script>
 </body>
