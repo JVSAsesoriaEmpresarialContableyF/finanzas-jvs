@@ -2,6 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<script>
+  // iPhone, iPad y Safari bloquean la sesión de Google dentro del marco y se quedan esperando: van directo a la app
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|Android/.test(ua);
+    if (ios || safari) { window.__directo = true; location.replace('https://script.google.com/a/macros/jvsasesoria.com/s/AKfycbz2TnMgokdSfObX08j_5OCToln5ebhItzdDpicgVfclPAXK9Jwh8FWZVRY-T0pUnn-A/exec'); }
+  })();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#5B0E1E">
@@ -68,6 +77,7 @@
 </div>
 <script>
 (function () {
+  if (window.__directo) return;
   var APP = 'https://script.google.com/a/macros/jvsasesoria.com/s/AKfycbz2TnMgokdSfObX08j_5OCToln5ebhItzdDpicgVfclPAXK9Jwh8FWZVRY-T0pUnn-A/exec';
   var marco = document.getElementById('app'), capa = document.getElementById('capa');
   var listo = false;
