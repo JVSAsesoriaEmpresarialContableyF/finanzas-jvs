@@ -30,6 +30,13 @@
   .bur.ia b{font-weight:650}
   .bur.ok{align-self:stretch;max-width:none;background:var(--ok-fondo);color:var(--txt);border:1px solid var(--borde)}
   .bur.ok .tit{color:var(--ok);font-weight:700;margin-bottom:4px}
+  .props{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+  .prop{border:1px solid var(--borde);background:var(--caja);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45}
+  .prop .mini{margin-top:3px}
+  .prop-acc{margin-top:8px}
+  .ap{border:0;border-radius:18px;background:#5B0E1E;color:#fff;font:600 14px Inter,Arial,sans-serif;padding:9px 16px;cursor:pointer}
+  .ap:disabled{opacity:.45}
+  .ap.todos{align-self:flex-end}
   .bur.mal{align-self:flex-start;background:transparent;color:var(--mal);border:1px solid var(--borde)}
   .mini{font-size:12.5px;color:var(--sec)}
   .puntos span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--sec);animation:pt 1s infinite ease-in-out}
@@ -110,10 +117,43 @@
   }
   function quitarPensando() { var p = $('pensando'); if (p) p.remove(); }
 
+  function fmt(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
+  function pedirAplicar(pids, caja) {
+    if (pensando || !pids.length) return;
+    caja.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    bloquear(true);
+    var p = burbuja('ia', '<span class="puntos"><span></span><span></span><span></span></span>'); p.id = 'pensando';
+    estado('Aplicando los ajustes…');
+    try { app.postMessage({ jvs: 'aplicar', n: n, pids: pids }, origen); } catch (e) { respuesta({ error: 'No se pudo hablar con la app.' }); return; }
+    clearTimeout(espera);
+    espera = setTimeout(function () { if (!pensando) return; quitarPensando(); bloquear(false); burbuja('mal', 'La app no respondió. Vuelve a Finanzas JVS: ahí puedes aplicarlos.'); estado(''); }, 30000);
+  }
+  function tarjetas(props) {
+    var caja = document.createElement('div'); caja.className = 'props';
+    caja.innerHTML = props.map(function (q) {
+      return '<div class="prop" data-pid="' + esc(q.pid) + '"><b>' + esc(q.texto) + '</b>' + (q.motivo ? '<div class="mini">' + esc(q.motivo) + '</div>' : '') +
+        (q.antes ? '<div class="mini"><b>Antes:</b> ' + esc(q.antes) + '</div>' : '') + (q.despues ? '<div class="mini"><b>Después:</b> ' + esc(q.despues) + '</div>' : '') +
+        '<div class="prop-acc"><button class="ap" data-ap="' + esc(q.pid) + '">Aplicar</button></div></div>';
+    }).join('') + (props.length > 1 ? '<button class="ap todos" data-ap="' + props.map(function (q) { return esc(q.pid); }).join(',') + '">Aplicar los ' + props.length + '</button>' : '');
+    caja.querySelectorAll('[data-ap]').forEach(function (b) { b.onclick = function () { pedirAplicar(b.getAttribute('data-ap').split(','), caja); }; });
+    chat.appendChild(caja); abajo();
+  }
+
   function respuesta(d) {
     clearTimeout(espera); quitarPensando(); bloquear(false);
     if (d.error) { burbuja('mal', esc(d.error)); estado('Toca el micrófono para intentar de nuevo'); return; }
     var items = d.items || [];
+    if (d.aplicado) {   // resultado de aplicar ajustes
+      if (d.aplicado.length) burbuja('ok', '<div class="tit">✓ ' + (d.aplicado.length === 1 ? 'Ajuste aplicado' : d.aplicado.length + ' ajustes aplicados') + '</div><div class="mini">En la app quedan con Deshacer.</div>');
+      (d.errores || []).forEach(function (e) { burbuja('mal', 'No se pudo aplicar: ' + esc(e.error)); });
+      estado('Toca el micrófono si necesitas algo más');
+      return;
+    }
+    if (d.respuesta !== undefined) {   // el asistente: conversa, llena el formulario o propone ajustes
+      if (d.respuesta) burbuja('ia', fmt(d.respuesta));
+      if (d.propuestas && d.propuestas.length) { tarjetas(d.propuestas); estado('Aplica los que estés de acuerdo, o toca el micrófono'); return; }
+      if (!items.length) { estado('Toca el micrófono para responder'); return; }
+    }
     if (d.pregunta) {
       var ya = items.length ? '<div class="mini" style="margin-top:6px">Ya tengo: ' + items.map(function (x) { return pesos(x.valor) + ' · ' + esc(x.rubro); }).join('; ') + '</div>' : '';
       burbuja('ia', '<b>' + esc(d.pregunta) + '</b>' + ya);
