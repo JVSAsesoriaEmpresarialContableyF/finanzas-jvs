@@ -2,13 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://script.google.com">
 <script>
-  // iPhone, iPad y Safari bloquean la sesión de Google dentro del marco y se quedan esperando: van directo a la app
+  // iPhone, iPad, Safari, celulares y tabletas Android se demoran o se bloquean con la sesión de Google dentro del marco: van directo a la app
   (function () {
     var ua = navigator.userAgent || '';
     var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
     var safari = /Safari/.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg\/|Android/.test(ua);
-    if (ios || safari) { window.__directo = true; location.replace('https://script.google.com/a/macros/jvsasesoria.com/s/AKfycbz2TnMgokdSfObX08j_5OCToln5ebhItzdDpicgVfclPAXK9Jwh8FWZVRY-T0pUnn-A/exec'); }
+    var android = /Android/.test(ua);
+    if (ios || safari || android) { window.__directo = true; location.replace('https://script.google.com/a/macros/jvsasesoria.com/s/AKfycbz2TnMgokdSfObX08j_5OCToln5ebhItzdDpicgVfclPAXK9Jwh8FWZVRY-T0pUnn-A/exec'); }
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -96,8 +98,8 @@
     else if (d.jvs === 'sin-acceso') ofrecerDirecto(d.mensaje);
     else if (d.jvs === 'error') { listo = true; capa.classList.add('fuera'); }
   });
-  // Si en 25 s la app no avisó (Google no deja mostrarla en el marco: sesión cerrada, varias cuentas o cookies bloqueadas), se ofrece abrirla directo
-  setTimeout(function () { ofrecerDirecto(); }, 25000);
+  // Si en 8 s la app no avisó (Google no deja mostrarla en el marco: sesión cerrada, varias cuentas o cookies bloqueadas), se ofrece abrirla directo
+  setTimeout(function () { ofrecerDirecto(); }, 8000);
   marco.src = APP + '?embebido=1';
 })();
 </script>
